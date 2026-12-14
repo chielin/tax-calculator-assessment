@@ -11,14 +11,14 @@ export function calculateTax(income: number): number {
 	let bracketStart = 0;
 	for (const { bracketEnd, rate } of TAX_BRACKETS) {
 		if (income <= bracketStart) {
-			break
-		};
+			break;
+		}
 
-		const incomeCappedAtBracket = Math.min(income, bracketEnd)
-		const incomeInBracket = incomeCappedAtBracket - bracketStart
-		tax += incomeInBracket * rate
+		const incomeCappedAtBracket = Math.min(income, bracketEnd);
+		const incomeInBracket = incomeCappedAtBracket - bracketStart;
+		tax += incomeInBracket * rate;
 
-		bracketStart = bracketEnd
+		bracketStart = bracketEnd;
 	}
 	return Math.round(tax * 100) / 100;
 }

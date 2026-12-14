@@ -1,0 +1,11 @@
+{
+	"name": "tax-calculator-assessment",
+	"private": true,
+	"scripts": {
+		"lint:check": "biome check .",
+		"lint:fix": "biome check --write ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.11"
+	}
+}
