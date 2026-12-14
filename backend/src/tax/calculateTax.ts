@@ -18,7 +18,7 @@ export function calculateTax(income: number): number {
 		const incomeInBracket = incomeCappedAtBracket - bracketStart
 		tax += incomeInBracket * rate
 
-		bracketStart=bracketEnd
+		bracketStart = bracketEnd
 	}
 	return Math.round(tax * 100) / 100;
 }
