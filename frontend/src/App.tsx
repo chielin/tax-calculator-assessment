@@ -31,8 +31,8 @@ function App() {
 				setError(data.error);
 			}
 		} catch {
-			// Only if the request completely fails
-			setError("Could not reach the server. Is the backend running?");
+			// Only if the request completely fails (e.g. the backend is down)
+			setError("Something went wrong. Please try again in a moment.");
 		}
 	}
 
@@ -48,7 +48,7 @@ function App() {
 
 			<form
 				onSubmit={(event) => {
-					event.preventDefault(); // Stop the browse reloading on submit
+					event.preventDefault(); // Stop the browser reloading on submit
 					calculate();
 				}}
 			>
@@ -71,13 +71,16 @@ function App() {
 				</p>
 			)}
 
-			{result && (
-				<p className="result">
-					On {formatNZD(result.income)} you'll pay
-					<strong>{formatNZD(result.tax)}</strong>
-					in income tax
-				</p>
-			)}
+			{/* Always rendered so screen readers announce the result when it appears */}
+			<div aria-live="polite">
+				{result && (
+					<p className="result">
+						On {formatNZD(result.income)} you'll pay
+						<strong>{formatNZD(result.tax)}</strong>
+						in income tax
+					</p>
+				)}
+			</div>
 		</main>
 	);
 }
