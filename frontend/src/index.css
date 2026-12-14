@@ -1,0 +1,100 @@
+/* Colours taken from the Hnry logo (hnry.co.nz) */
+:root {
+	--hnry-purple: #5a59a2;
+	--hnry-purple-dark: #48478a;
+	--hnry-yellow: #f3c846;
+	--text-dark: #1f1e3d;
+
+	font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+	color: #fff;
+	background: var(--hnry-purple);
+}
+
+body {
+	margin: 0;
+}
+
+main {
+	min-height: 100svh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	box-sizing: border-box;
+	text-align: center;
+}
+
+h1 {
+	margin: 0 0 24px;
+	font-size: clamp(1.25rem, 3vw, 1.75rem);
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+form {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	max-width: 420px;
+	padding: 4px;
+	box-sizing: border-box;
+	background: #fff;
+	border-radius: 999px;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+form:focus-within {
+	outline: 3px solid var(--hnry-yellow);
+	outline-offset: 2px;
+}
+
+input {
+	flex: 1;
+	min-width: 0;
+	padding: 8px 16px;
+	border: none;
+	outline: none;
+	background: transparent;
+	font: inherit;
+	font-size: 1rem;
+	color: var(--text-dark);
+}
+
+button {
+	flex-shrink: 0;
+	width: 36px;
+	height: 36px;
+	border: none;
+	border-radius: 50%;
+	background: var(--hnry-purple);
+	color: #fff;
+	font-size: 1.125rem;
+	cursor: pointer;
+}
+
+button:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+	background: var(--hnry-purple-dark);
+}
+
+.result {
+	margin: 32px 0 0;
+	font-size: 1rem;
+}
+
+.result strong {
+	display: block;
+	margin: 4px 0;
+	font-size: clamp(1.75rem, 4vw, 2.25rem);
+	color: var(--hnry-yellow);
+}
+
+.error {
+	margin: 24px 0 0;
+	color: #ffd6e5;
+}
