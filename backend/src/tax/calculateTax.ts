@@ -9,6 +9,8 @@ const TAX_BRACKETS = [
 export function calculateTax(income: number): number {
 	let tax = 0;
 	let bracketStart = 0;
+
+	// The tax is calculated by adding up the parts of the income that fall inside each tax bracket
 	for (const { bracketEnd, rate } of TAX_BRACKETS) {
 		if (income <= bracketStart) {
 			break;
@@ -20,5 +22,6 @@ export function calculateTax(income: number): number {
 
 		bracketStart = bracketEnd;
 	}
+
 	return Math.round(tax * 100) / 100;
 }

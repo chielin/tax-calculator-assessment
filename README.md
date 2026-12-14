@@ -101,3 +101,4 @@ npm workspaces tie the two together, so there's one install and one lock file.
 ## Notes
 
 - **First time using Express:** this was my first project with Express. AI suggested it. it's the most widely used Node web framework and well documented, so it was a good one to learn on. It also meant I didn't have to work with Node's built-in `http` module directly, which can get confusing (parsing request bodies and routing by hand).
+- **First time using Vite:** I'd used Create React App before, but it's now deprecated and replaced with Vite.

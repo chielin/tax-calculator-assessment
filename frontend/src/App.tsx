@@ -21,7 +21,7 @@ function App() {
 			const response = await fetch("/api/tax", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ income: Number(income.replace(/[$,\s]/g, "")) }),
+				body: JSON.stringify({ income: Number(income.replace(/[$,\s]/g, "")) }), // Strip $, commas, spaces
 			});
 			const data = await response.json();
 
@@ -31,6 +31,7 @@ function App() {
 				setError(data.error);
 			}
 		} catch {
+			// Only if the request completely fails
 			setError("Could not reach the server. Is the backend running?");
 		}
 	}
@@ -47,7 +48,7 @@ function App() {
 
 			<form
 				onSubmit={(event) => {
-					event.preventDefault();
+					event.preventDefault(); // Stop the browse reloading on submit
 					calculate();
 				}}
 			>
